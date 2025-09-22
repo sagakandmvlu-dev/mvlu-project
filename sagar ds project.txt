@@ -1,0 +1,99 @@
+class Node:
+    def __init__(self, amount, category):
+        self.amount = amount
+        self.category = category
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def add_expense(self, amount, category):
+        new_node = Node(amount, category)
+        if not self.head:
+            self.head = new_node
+        else:
+            temp = self.head
+            while temp.next:
+                temp = temp.next
+            temp.next = new_node
+
+    def display(self):
+        temp = self.head
+        while temp:
+            print(f"Amount: {temp.amount}, Category: {temp.category}")
+            temp = temp.next
+
+    # Added for sorting
+    def to_list(self):
+        expenses = []
+        temp = self.head
+        while temp:
+            expenses.append((temp.amount, temp.category))
+            temp = temp.next
+        return expenses
+
+class HashTable:
+    def __init__(self):
+        self.table = {}
+
+    def add_expense(self, category, amount):
+        if category in self.table:
+            self.table[category] += amount
+        else:
+            self.table[category] = amount
+
+    def display(self):
+        for cat, total in self.table.items():
+            print(f"{cat}: {total}")
+
+from collections import deque
+reminders = deque()
+
+def add_reminder(bill):
+    reminders.append(bill)
+
+def show_reminders():
+    for r in reminders:
+        print("-", r)
+
+def bubble_sort(expenses):
+    n = len(expenses)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if expenses[j][0] > expenses[j + 1][0]:
+                expenses[j], expenses[j + 1] = expenses[j + 1], expenses[j]
+    return expenses
+
+# Initialize objects (needed before menu)
+expenses = LinkedList()
+categories = HashTable()
+
+while True:
+    print("\n1. Add Expense")
+    print("2. View All Expenses")
+    print("3. View Category Totals")
+    print("4. Add Reminder")
+    print("5. View Reminders")
+    print("6. Sort Expenses")
+    print("7. Exit")
+
+    choice = input("Enter choice: ")
+    if choice == "1":
+        amt = int(input("Amount: "))
+        cat = input("Category: ")
+        expenses.add_expense(amt, cat)
+        categories.add_expense(cat, amt)
+    elif choice == "2":
+        expenses.display()
+    elif choice == "3":
+        categories.display()
+    elif choice == "4":
+        add_reminder(input("Bill: "))
+    elif choice == "5":
+        show_reminders()
+    elif choice == "6":
+        sorted_exp = bubble_sort(expenses.to_list())
+        print(sorted_exp)
+    elif choice == "7":
+        break
